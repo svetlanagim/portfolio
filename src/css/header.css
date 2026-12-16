@@ -37,16 +37,23 @@ header {
 }
 
 .logo {
-  /* position: relative; */
+  display: flex;
+  align-items: center;
+  /* width: 40px;
+  height: 40px; */
+}
+
+/* .logo {
+
   font-size: 2.5rem;
   font-weight: 700;
   text-decoration: none;
   color: var(--text-clr, #fff);
-}
+} */
 
-.logo span {
+/* .logo span {
   color: var(--global-clr);
-}
+} */
 
 /* --- (Mobile-First) --- */
 
@@ -145,16 +152,13 @@ header {
 .language-switch {
   position: relative;
   display: flex;
-  /* align-items: center; */
   flex-direction: column;
-  gap: 8px;
   margin-left: auto;
   margin-right: 15px;
-  /* padding-bottom: 8px; */
-  /* margin-bottom: -8px; */
   color: var(--light-text-clr);
 }
 
+/* Невидима зона між кнопками */
 .language-switch::after {
   content: '';
   position: absolute;
@@ -174,7 +178,7 @@ header {
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-/* Ховаємо неактивну кнопку, не змінюючи розміри блоку */
+/* Друга кнопка */
 .lang-btn:not(.active) {
   position: absolute;
   top: calc(100% + 8px);
@@ -185,14 +189,19 @@ header {
   pointer-events: none;
 }
 
-/* Показуємо другу кнопку при наведенні або фокусі */
-.language-switch:hover .lang-btn:not(.active),
-.language-switch:focus-within .lang-btn:not(.active) {
+/* Показуємо другу кнопку при наведенні */
+.language-switch:not(.is-closed):hover .lang-btn:not(.active) {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
 
+/* Закриваємо після вибору */
+.language-switch.is-closed .lang-btn:not(.active) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 
 .lang-btn:hover,
 .lang-btn.active {
@@ -204,7 +213,7 @@ header {
   transform: translateX(-50%) scale(1.1);
 }
 
-.lang-btn:hover {
+.lang-btn.active:hover {
   transform: scale(1.1);
 }
 
@@ -252,6 +261,11 @@ header {
 @media screen and (min-width: 1200px) {
   .header-container {
     padding: 5px 20px;
+  }
+
+  .logo {
+    width: 80px;
+    height: 80px;
   }
 
   .burger-btn {

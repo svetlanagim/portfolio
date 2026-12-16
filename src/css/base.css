@@ -4,6 +4,7 @@
   --text-clr: #f1f5f9;
   --light-text-clr: #c9d9e8;
   --global-clr: #0fbbff;
+  /* --global-clr: linear-gradient(90deg, #0fbbff 0%, #2979ff 50%, #9d38ff 100%); */
   --btn-clr: #ff499e;
   --global-dark: #06011a;
 }

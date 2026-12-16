@@ -106,12 +106,23 @@ function setLanguage(lang) {
   });
 }
 
+const languageSwitch = document.querySelector('.language-switch');
+
+if (languageSwitch) {
+  // Закриваємо після вибору мови
+  languageSwitch.querySelectorAll('.lang-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      setLanguage(button.dataset.lang);
+      languageSwitch.classList.add('is-closed');
+    });
+  });
+
+  // Відкриваємо після виходу курсора
+  languageSwitch.addEventListener('mouseleave', () => {
+    languageSwitch.classList.remove('is-closed');
+  });
+}
+
 const savedLanguage = localStorage.getItem('language') || 'uk';
 
 setLanguage(savedLanguage);
-
-document.querySelectorAll('.lang-btn').forEach(button => {
-  button.addEventListener('click', () => {
-    setLanguage(button.dataset.lang);
-  });
-});
